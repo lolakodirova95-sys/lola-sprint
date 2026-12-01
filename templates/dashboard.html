@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Лола Спринт</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&family=Onest:wght@400;500;600;700&family=Oswald:wght@600;700&family=Great+Vibes&display=swap">
+<style>
+/* Светлый и чистый: молочный фон, чёрный текст, бордо — только точечно на главном */
+:root{
+  --bg:#FAF6F0; --card:#FFFFFF; --soft:#F3EDE5; --line:#E8DFD4;
+  --ink:#1E0F0C; --muted:#7A6A62;
+  --wine:#5A1220; --wine2:#5A1220; --on-wine:#FAF6F0;
+  --amber:#5A1220; --amber-ink:#5A1220; --amber-soft:#F4E7E6;
+  --good:#2F7A55; --good-soft:#E0EFE5; --bad:#B0352F; --bad-soft:#F6DEDA;
+  --bar:#E2D6CA; --bar-now:#5A1220; --grid:#EFE7DE;
+  --f-display:"Bona Nova",Georgia,serif;
+  --f-body:"Onest",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141010; --card:#1D1717; --soft:#272020; --line:#352B2A;
+  --ink:#F6EEE3; --muted:#B3A398;
+  --wine:#C9566A; --wine2:#C9566A; --on-wine:#141010;
+  --amber:#E07A8C; --amber-ink:#E07A8C; --amber-soft:#3A2024;
+  --good:#6CC49A; --good-soft:#16301F; --bad:#F08A80; --bad-soft:#3A1A17;
+  --bar:#3E3331; --bar-now:#E07A8C; --grid:#2A2222; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141010; --card:#1D1717; --soft:#272020; --line:#352B2A;
+  --ink:#F6EEE3; --muted:#B3A398;
+  --wine:#C9566A; --wine2:#C9566A; --on-wine:#141010;
+  --amber:#E07A8C; --amber-ink:#E07A8C; --amber-soft:#3A2024;
+  --good:#6CC49A; --good-soft:#16301F; --bad:#F08A80; --bad-soft:#3A1A17;
+  --bar:#3E3331; --bar-now:#E07A8C; --grid:#2A2222; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 64px max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--amber-ink);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{text-wrap:balance;margin:0}
+.top{padding:30px 0 6px;border-bottom:1px solid var(--line)}
+.head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.mono{width:54px;height:54px;border-radius:50%;background:var(--wine);color:var(--on-wine);display:grid;place-items:center;font:italic 700 26px var(--f-display);flex:none}
+.head-t{flex:1;min-width:200px}
+h1{font:700 32px/1.1 var(--f-display)}h1 i{color:var(--wine);font-weight:400}
+.handle{display:inline-block;margin-top:4px;color:var(--muted);font-weight:600}
+.upd{text-align:right;color:var(--muted);font-size:13px;line-height:1.45}
+.summary{margin:16px 0 18px;max-width:75ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 18px}
+@media(max-width:700px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;font:600 14px var(--f-body);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--wine);color:var(--on-wine);border-color:var(--wine)}
+.tab:focus-visible,.btn:focus-visible,.copy:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.page[hidden]{display:none}
+.grid{display:grid;gap:14px}
+.k3{grid-template-columns:repeat(3,minmax(0,1fr))}.k2{grid-template-columns:repeat(2,minmax(0,1fr))}.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.k3,.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.k3,.k2{grid-template-columns:minmax(0,1fr)}.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;min-width:0}
+.card.hero{background:var(--amber-soft);border-color:transparent}
+.sec{margin-top:26px}
+.sec>h2{font:700 21px/1.25 var(--f-display);margin-bottom:12px}
+.lab{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.num{font:700 28px/1.15 var(--f-body);letter-spacing:-.01em;margin:6px 0 2px;font-variant-numeric:tabular-nums lining-nums}
+.big{font:700 40px/1.05 var(--f-body);letter-spacing:-.02em;margin:6px 0;font-variant-numeric:tabular-nums lining-nums}
+.delta{font-size:13px;color:var(--muted)}.delta b{font-weight:700}.up{color:var(--good)}.down{color:var(--bad)}
+.empty{border:1.5px dashed var(--line);border-radius:var(--r);padding:22px;color:var(--muted);text-align:center}
+ul,ol{margin:6px 0 0;padding-left:20px}li{margin:5px 0}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:0 6px 6px 0;background:var(--soft);color:var(--muted)}
+.pill.hot{background:var(--wine);color:var(--on-wine)}
+.pill.amb{background:var(--amber-soft);color:var(--amber-ink)}
+.card h3{font:700 16px/1.35 var(--f-body);margin-bottom:8px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;margin-top:8px;font-size:14px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr);gap:2px}}
+.row .lab{padding-top:2px}
+.hook{background:var(--amber-soft);border-radius:12px;padding:10px 12px;margin-top:12px;display:flex;gap:10px;align-items:flex-start}
+.hook p{margin:0;flex:1;font-weight:600;white-space:pre-wrap}
+.copy{border:0;background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;font:600 12px var(--f-body);cursor:pointer;flex:none}
+.code{display:inline-block;margin-top:12px;font:700 13px var(--f-body);letter-spacing:.06em;background:var(--wine);color:var(--on-wine);border-radius:8px;padding:5px 10px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--soft);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font:11px var(--f-body);fill:var(--muted)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin:4px 0 8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--soft);margin:0}
+.steps li:first-child{border-top:0}
+.dot{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;font-weight:700;color:transparent}
+.dot.y{background:var(--good);border-color:var(--good);color:var(--card)}
+.prog{height:8px;border-radius:6px;background:var(--soft);overflow:hidden;margin:10px 0 4px}.prog i{display:block;height:100%;background:var(--good)}
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.plan div{background:var(--soft);border-radius:14px;padding:12px 14px}
+.plan b{display:block;font:700 15px var(--f-display);margin-bottom:4px}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.small{font-size:13px;color:var(--muted)}
+.heat{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px}
+.score{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;font:700 15px var(--f-body);background:var(--soft);color:var(--ink);flex:none}
+.score.h{background:var(--wine);color:var(--on-wine)}
+.pain{display:flex;gap:14px;align-items:flex-start}
+.gap{border-left:4px solid var(--amber)}
+.wave{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.wave div{background:var(--soft);border-radius:12px;padding:8px 10px;font-size:13px}
+.wave b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:560px){.wave{grid-template-columns:minmax(0,1fr)}}
+details{border-top:1px solid var(--soft);margin-top:12px;padding-top:10px}
+summary{cursor:pointer;font-weight:700;font-size:14px}
+.vo{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14.5px}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.form input,.form select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font:15px var(--f-body);width:100%}
+.form .small{font-weight:400}
+.fun{display:grid;gap:8px}
+.fs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.fs .barw{grid-column:1/-1;height:28px;border-radius:8px;background:var(--soft);overflow:hidden}
+.fs .barw i{display:block;height:100%;background:var(--wine);border-radius:8px}
+.fs.weak .barw i{background:var(--amber)}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:0 6px 6px 0;border:1.5px solid currentColor}
+.tag.t-охват{color:#B0352F}.tag.t-рост{color:#2F7A55}.tag.t-профиль{color:#7A4FA0}.tag.t-пересылка{color:#2B6CB0}.tag.t-продажа{color:var(--wine)}
+.chk{list-style:none;padding:0;margin:8px 0 0}.chk li{display:flex;gap:10px;margin:0;padding:7px 0;border-top:1px solid var(--soft)}.chk li:first-child{border-top:0}
+.chk .dot{width:22px;height:22px}
+.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.cov{aspect-ratio:4/5;border-radius:16px;background:linear-gradient(160deg,#7A1A2C,#5A1220 55%,#2A0A10);color:#FAF6F0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;position:relative;overflow:hidden}
+.cov::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(232,196,138,.5);border-radius:11px}
+.cov b{font:700 24px/1 "Oswald","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.01em;transform:scaleY(1.15);transform-origin:left bottom;position:relative}
+.cov i{font:400 26px/1.1 "Great Vibes",cursive;color:#F0D9A8;position:relative;margin-top:2px}
+.scheme svg{display:block;width:100%;height:auto;max-width:640px}
+.scheme text{font:600 12px var(--f-body);fill:var(--muted)}
+.conv{font-size:12.5px;color:var(--muted);padding-left:6px}
+.conv.weak{color:var(--amber-ink);font-weight:700}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sw div{width:64px}
+.sw i{display:block;height:48px;border-radius:12px;border:1px solid var(--line)}
+.sw span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;word-break:break-all}
+.foot{margin-top:40px;color:var(--muted);font-size:12.5px}
+@media (prefers-reduced-motion:no-preference){.page{animation:in .25s ease}}
+@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.mentor{background:linear-gradient(135deg,var(--amber-soft),var(--card));border-color:transparent}
+.mentor h3{margin:6px 0 10px;font-size:24px;line-height:1.2;font-family:var(--f-display)}
+.mbtn{display:inline-block;background:var(--ink);color:var(--bg)!important;text-decoration:none;border-radius:999px;padding:11px 20px;font:600 15px var(--f-body);margin-top:14px}
+.mbtn.ghost{background:transparent;color:var(--ink)!important;border:1px solid var(--line);padding:8px 14px;font-size:14px;margin:8px 8px 0 0}
+.evt{border-top:1px solid var(--line);padding:12px 0 4px}.evt:first-of-type{border-top:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <header class="head">
+      <div class="mono">Л</div>
+      <div class="head-t"><h1>Лола <i>Спринт</i></h1><a class="handle" id="handle" target="_blank" rel="noopener"></a></div>
+      <div class="upd" id="upd"></div>
+    </header>
+    <p class="summary" id="summary"></p>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <main id="pages"></main>
+  <p class="foot">Лола Спринт — ИИ-агент по Reels из Спринта Лолы. Цифры только из Metricool, скринов или твоих слов. Расчёты дохода — ориентир, а не обещание.</p>
+</div>
+
+<script>
+/*
+  ПОЛЯ DATA (агент заполняет только объект DATA ниже):
+  setup {done, steps{claude,instagram,metricool,connector,competitors,search,night}}
+  author {name, handle, link, niche}; updated; source; summary
+  goal {now, target, deadline:'ДД.ММ.ГГГГ', day, week, status:'ok'|'late'|'fast', history{labels,values}, wins[], story, advice[]}
+  networks {items[{name, url, followers, week, views, best, note}], summary[]}
+  hooks {today[{hook, pain, caption, codeword}], tests[{hook, date, views, saves, shares, verdict:'win'|'lose'|'wait'}]}
+  carousels [{title, slides[], caption}]
+  channel {name, url, posts[{day, type, text}]}
+  magnets {items[{name, codeword, taken, note}], idea{name, inside, codeword}}
+  playbook [{rule, proof, date}]
+  sales {items[{date, product, sum, source}]}
+  night {date, analyzed{us,ru,cis}, headline, worked[], now_us[], soon_ru[], pain_week, today}
+  pains {niche, items[{pain, demand, heat:'up'|'flat'|'down', score:1-10, evidence, links[{label,url}], covered:число, idea}]}
+  wave {main[], items[{topic, value, us, ru, cis, forecast, fit, links[{label,url}]}]}
+  creators {analysis[], accounts[{handle, lang, followers, reels, avg_likes}], top_reels[{creator, lang, url, hook, topic, likes, comments, codeword}], new[{creator, url, lang, followers, why, example, example_url}]}
+  reels [{title, goal, pain, format, duration, hook_screen, hook_voice, voiceover, beats[{t,say,frame,text}], cta, codeword, caption, edit, shots[{n,what,camera,frame,sec,note}]}]
+  reels_start [] — «С чего начать» над темами; у каждого reels[] ещё: why, steps[], prompt (промт для сценария, копируется)
+  pains.intro; у болей ещё what («что снять»)
+  shoot {title, intro, prep[], before[], general[]}; shots[] могут быть {n, t:'0–2 с', name, how, say}
+  montage {note, templates[{n, name, what, need, badge, soon, example{title, url, views, saves, shares, comments}}], done[{date, title, format, file}]}
+  stats {kpis[{label,value,delta,trend,note}], views_by_day{labels,values,current_from}, followers_by_day{labels,came,left}, reels[{when,title,url,views,shares,saves,comments}]}
+  money {followers, reach30, views, price, audience:'low'|'mid'|'high', note}
+  funnel {steps[{name, value}], advice[], schemes[{name, steps, why}]}
+  visual {name, mood, palette[{name,hex}], fonts[], rules[], avoid[]}
+  avatar {score, verdict:'keep'|'change', photo, name, bio, ideas[], highlights[]}
+  week {summary[], actions[], plan[{day,task}], worked[], failed[], check[{rec,status,result}]}
+  --- добавлено 10.11 ---
+  date 'ДД.ММ.ГГГГ' — дата отчёта; today {date, main: индекс рилса в reels (обычно 0), time: '19:00', template: 'Шаблон 5 «Показываю в чате»…', steps[]} — вкладка «Сегодня», она первая
+  pains.date, wave.date, creators.date — когда блок собран; не сегодня → в дашборде пометка «старое»
+  pains.items[] ещё: quotes[] — как говорят люди (цитаты из комментариев), hook — готовый хук на эту боль
+  creators.million {intro, bets[{rank:1|2|3, label:'Ставка №1'|'Тема-отгрузка'…, title, why[], codeword}], rivals[{creator, url, followers, reel, reel_url, stats, take}]}
+  creators.cases [{creator, url, hook, format, views, reel_url}] — залетевшие рилс в нише
+  creators.new[] ещё: country, ru — дошло ли до РФ/СНГ: 'нет' | 'первые' | 'уже есть'
+  reels[] ещё: tag:'охват'|'рост'|'профиль'|'пересылка'|'продажа', proof[{label,url}] — почему залетит, с доказательствами
+  shoot.scheme {window:'left'|'right', how[], tech[], tips[]}; shoot.place {score, checks[{name, ok, note}], tip}
+  covers [{title, script, theme, tag, file}] — обложки к темам недели (file — где лежит готовая картинка)
+  plan {intro, days[{date, tag, title, format, hook, codeword, source, source_url, done}]} — контент-план до цели
+  chatplace {updated, words[{word, wrote, got, subscribed}]} — цифры ChatPlace по кодовым словам
+  visual ещё: frame[] — макет кадра по зонам, techniques[{name, why, how}], refs[{label,url}]
+  avatar ещё: checks[{name, ok, note}], prompt — промт для теста новой аватарки
+  --- добавлено 12.11 ---
+  today.carried {from:'ДД.ММ', times:1|2} — рилс дня перенесён, потому что ещё не снят
+  night.us_mode 'chrome' | 'metricool' — откуда разбор США; 'metricool' → на «Сегодня» плашка «напиши „Утро“»
+  goal.steps [{target, by:'ДД.ММ.ГГГГ', done:true|false}] — ступеньки к цели (ближняя первой невыполненной)
+  week.vision[] — главный разбор недели: причина, что убрать, что усилить; week.rules[] — 3 правила на эту неделю; week.codeword — одно слово на месяц
+*/
+const DATA = window.__LOLA_DATA__ || {};
+const LINKS = window.__LOLA_LINKS__ || {};
+
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lnk = (t, u) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+const fmt = n => typeof n === 'number' ? (n >= 1e6 ? (n/1e6).toFixed(1).replace('.', ',') + ' млн' : n >= 1e4 ? Math.round(n/1e3) + ' тыс.' : n >= 1e3 ? (n/1e3).toFixed(1).replace('.', ',') + ' тыс.' : String(n)) : esc(n);
+const rub = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+const has = a => Array.isArray(a) && a.length > 0;
+const obj = o => o && typeof o === 'object' && Object.keys(o).length > 0;
+const empty = t => `<div class="empty">${t}</div>`;
+const list = a => has(a) ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+const sec = (title, body) => `<section class="sec"><h2>${esc(title)}</h2>${body}</section>`;
+const links = a => has(a) ? a.map(e => lnk(e.label || e.url, e.url)).join('<br>') : '';
+const hookBox = (h, label) => h ? `<div class="hook">${label ? `<span class="lab" style="padding-top:3px">${esc(label)}</span>` : ''}<p>${esc(h)}</p><button class="copy" type="button" data-copy="${esc(h)}">Копировать</button></div>` : '';
+const row = (l, v) => v ? `<div class="row"><span class="lab">${esc(l)}</span><span>${v}</span></div>` : '';
+const HEAT = {up: ['↑ растёт', 'up'], flat: ['→ держится', ''], down: ['↓ падает', 'down']};
+const old = d => d && DATA.date && d !== DATA.date ? `<div class="card sec" style="border-color:var(--bad);background:var(--bad-soft);margin:0 0 14px"><b class="no">Старое — от ${esc(d)}.</b> <span class="small">Напиши «Обнови», и я соберу заново по свежим роликам.</span></div>` : '';
+const tag = t => t ? `<span class="tag t-${esc(String(t).toLowerCase())}">${esc(t)}</span>` : '';
+const checks = a => has(a) ? `<ul class="chk">${a.map(c => `<li><span class="dot ${c.ok ? 'y' : ''}">✓</span><div><b>${esc(c.name)}</b>${c.note ? `<div class="small">${esc(c.note)}</div>` : ''}</div></li>`).join('')}</ul>` : '';
+
+function bars(labels, series, colors){
+  const n = labels.length; if(!n) return '';
+  const W = 720, H = 220, L = 40, B = 26, T = 10, cw = (W - L - 8) / n;
+  const max = Math.max(1, ...series.flat());
+  const step = Math.pow(10, Math.floor(Math.log10(max))); const top = Math.ceil(max / step) * step;
+  const y = v => T + (H - T - B) * (1 - v / top);
+  let g = '';
+  for(let i = 0; i <= 4; i++){ const v = top * i / 4; g += `<line x1="${L}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmt(Math.round(v))}</text>`; }
+  const k = series.length, bw = Math.max(2, (cw * .7) / k);
+  series.forEach((s, si) => s.forEach((v, i) => {
+    const x = L + i * cw + cw * .15 + si * bw; const c = typeof colors[si] === 'function' ? colors[si](i) : colors[si];
+    g += `<rect x="${x.toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(H - B - y(v)).toFixed(1)}" rx="2" fill="${c}"><title>${esc(labels[i])}: ${v}</title></rect>`;
+  }));
+  const every = Math.ceil(n / 8);
+  labels.forEach((l, i) => { if(i % every === 0 || i === n - 1) g += `<text x="${L + i*cw + cw/2}" y="${H-8}" text-anchor="middle">${esc(l)}</text>`; });
+  return `<div class="chart tw"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="график">${g}</svg></div>`;
+}
+
+/* ---------- Настройка ---------- */
+const STEPS = [
+  ["claude", "Claude или ChatGPT + коннектор Лолы", "Платный тариф (Claude Pro или ChatGPT Plus и выше) и коннектор «Лола Спринт» с твоим кодом."],
+  ["instagram", "Профессиональный аккаунт Instagram", "Настройки → Тип аккаунта и инструменты → Переключиться на профессиональный."],
+  ["metricool", "Metricool", "Регистрация на metricool.com и подключение Instagram."],
+  ["connector", "Коннектор Metricool", "Claude: Настройки → Коннекторы → Metricool. ChatGPT: Плагины → свой сервер MCP, адрес ai.metricool.com/mcp. Потом выбрать бренд."],
+  ["competitors", "Конкуренты в Metricool", "Analytics → Instagram → Competitors: 5–10 аккаунтов, русскоязычных и англоязычных."],
+  ["search", "Веб-поиск", "Включить поиск в интернете в настройках чата."],
+  ["chrome", "Claude в Chrome (по желанию)", "Только для Claude. Расширение Claude in Chrome: агент сам заходит в Instagram топовых авторов США и собирает залетевшие ролики со ссылками."],
+  ["chatplace", "ChatPlace", "Коннектор ChatPlace: цифры по кодовым словам — сколько написали, получили подарок, подписались."],
+  ["night", "Ночной отчёт", "Задача по расписанию на 04:00 (Claude — Запланированные задачи, ChatGPT — Задачи) — работает при выключенном компьютере. Утром — «Утро» на компьютере для разбора США через Chrome."]
+];
+function pSetup(){
+  const s = DATA.setup?.steps || {}; const done = STEPS.filter(x => s[x[0]]).length;
+  return `<div class="card"><div class="lab">Готово ${done} из ${STEPS.length}</div><div class="prog"><i style="width:${Math.round(done/STEPS.length*100)}%"></i></div>
+  <ul class="steps">${STEPS.map(([k, t, d]) => `<li><span class="dot ${s[k] ? 'y' : ''}">✓</span><div><b>${esc(t)}</b><div class="small">${esc(d)}</div></div></li>`).join('')}</ul>
+  <p class="small">Застряла на шаге? Напиши агенту «Помоги подключить».</p></div>`;
+}
+
+/* ---------- Утро ---------- */
+function pMorning(){
+  const n = DATA.night || {};
+  if(!obj(n)) return empty('Здесь каждое утро будет сводка ночи: сколько конкурентов я разобрала, что зашло, что сейчас в США, что скоро придёт в Россию, боль недели и 3 готовых рилса. Напиши «Обнови» или настрой ночной отчёт.');
+  const a = n.analyzed || {}; const total = (a.us || 0) + (a.ru || 0) + (a.cis || 0);
+  let h = `<div class="card hero"><div class="lab">Ночь ${esc(n.date)}</div><h2 style="font:700 26px/1.2 var(--f-display);margin-top:6px">${esc(n.headline)}</h2>
+    <div class="grid k4" style="margin-top:14px">
+      <div><div class="lab">Разобрала</div><div class="num">${total}</div><div class="small">аккаунтов</div></div>
+      <div><div class="lab">США / Англия</div><div class="num">${a.us || 0}</div></div>
+      <div><div class="lab">Россия</div><div class="num">${a.ru || 0}</div></div>
+      <div><div class="lab">СНГ</div><div class="num">${a.cis || 0}</div></div>
+    </div></div>`;
+  h += `<div class="grid k3 sec">
+    <div class="card"><div class="lab">Что зашло</div>${list(n.worked) || '<p class="small">—</p>'}</div>
+    <div class="card"><div class="lab">Сейчас в США</div>${list(n.now_us) || '<p class="small">—</p>'}</div>
+    <div class="card"><div class="lab">Скоро в России</div>${list(n.soon_ru) || '<p class="small">—</p>'}</div></div>`;
+  if(n.pain_week) h += `<div class="card sec gap"><div class="lab">Боль недели</div><h3 style="margin:6px 0 0;font:700 20px/1.3 var(--f-display)">${esc(n.pain_week)}</h3></div>`;
+  if(has(DATA.reels)) h += sec('Готово к съёмке', `<div class="grid k3">${DATA.reels.map((r, i) => `<div class="card">${tag(r.tag)}<span class="pill hot">${esc(r.goal)}</span><h3>${i+1}. ${esc(r.title)}</h3>${hookBox(r.hook_screen)}<p class="small" style="margin-top:10px">Полный сценарий, озвучка и кадры — во вкладках «Рилсы» и «Съёмка».</p></div>`).join('')}</div>`);
+  if(n.today) h += `<div class="card sec"><div class="lab">Что сделать сегодня</div><p style="margin:6px 0 0">${esc(n.today)}</p></div>`;
+  return h;
+}
+
+/* ---------- Боли и спрос ---------- */
+function pPains(){
+  const p = DATA.pains || {}; const it = (p.items || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0));
+  if(!it.length) return empty('Здесь будут 10 главных болей твоей ниши: что болит у аудитории, чего она хочет, что сейчас растёт, а что падает, и какие боли ты ещё не закрыла роликами. Напиши «Боли и спрос».');
+  const gaps = it.filter(x => (x.score || 0) >= 7 && !x.covered);
+  let h = old(p.date) + `<div class="card hero" style="margin-bottom:14px"><div class="lab">Что болит у твоей аудитории и за что она готова платить</div><p style="margin:6px 0 0">${esc(p.intro || 'Каждая боль — готовая тема для рилса, а спрос подсказывает, что ты сможешь продавать.')}</p></div><div class="grid k3"><div class="card"><div class="lab">Болей найдено</div><div class="num">${it.length}</div><div class="small">${esc(p.niche)}</div></div>
+    <div class="card"><div class="lab">Растут</div><div class="num up">${it.filter(x => x.heat === 'up').length}</div></div>
+    <div class="card"><div class="lab">Горячие и не закрыты</div><div class="num" style="color:var(--amber-ink)">${gaps.length}</div><div class="small">снимать в первую очередь</div></div></div>`;
+  h += sec('Боль → как говорят → что снять → хук', `<div class="card tw"><table><thead><tr><th>Боль</th><th>Как говорят</th><th>Какой рилс снять</th><th>Хук</th></tr></thead><tbody>${it.map(x => `<tr><td><b>${esc(x.pain)}</b></td><td class="small">${has(x.quotes) ? x.quotes.map(q => '«' + esc(q) + '»').join('<br>') : '—'}</td><td>${esc(x.what || x.idea || '')}</td><td><b>${esc(x.hook || '')}</b></td></tr>`).join('')}</tbody></table></div>`);
+  h += sec('Боли по горячести', `<div class="grid">${it.map((x, i) => {
+    const ht = HEAT[x.heat] || ['', ''];
+    const gap = (x.score || 0) >= 7 && !x.covered;
+    return `<article class="card ${gap ? 'gap' : ''}"><div class="pain"><span class="score ${(x.score || 0) >= 8 ? 'h' : ''}">${esc(x.score)}</span><div style="flex:1;min-width:0">
+      <h3 style="margin-bottom:2px">${i+1}. ${esc(x.pain)}</h3>
+      <span class="heat ${ht[1]}">${ht[0]}</span>${gap ? ' <span class="pill amb">не закрыта — снять</span>' : `<span class="small"> · у тебя роликов: ${esc(x.covered ?? 0)}</span>`}
+      ${row('Спрос', esc(x.demand))}${row('Как говорят', has(x.quotes) ? x.quotes.map(q => '«' + esc(q) + '»').join('<br>') : '')}${row('Что снять', esc(x.what))}${row('Доказательство', esc(x.evidence))}${row('Источники', links(x.links))}
+      ${hookBox(x.hook, 'Хук')}${hookBox(x.idea, 'Идея')}</div></div></article>`;
+  }).join('')}</div>`);
+  return h;
+}
+
+/* ---------- Тренды ---------- */
+function pWave(){
+  const w = DATA.wave || {};
+  let h = old(w.date) + (has(w.main) ? `<div class="card hero"><div class="lab">Главное</div>${list(w.main)}</div>` : '');
+  h += sec('Волна: США → Россия → СНГ', has(w.items) ? `<div class="grid k2">${w.items.map(t => `<article class="card">${/нет|первые/i.test(t.ru || '') && /пик|раст/i.test(t.us || '') ? '<span class="pill hot">Снять раньше всех</span>' : ''}<span class="pill amb">${esc(t.forecast)}</span>
+    <h3>${esc(t.topic)}</h3>
+    <div class="wave"><div><b>США</b>${esc(t.us)}</div><div><b>Россия</b>${esc(t.ru)}</div><div><b>СНГ</b>${esc(t.cis)}</div></div>
+    ${row('Польза', esc(t.value))}${row('Как снять тебе', esc(t.fit))}${row('Примеры', links(t.links))}</article>`).join('')}</div>`
+    : empty('Здесь будут тренды, которые сейчас взлетают у англоязычных авторов, и прогноз, когда они придут в Россию. Только тренды с пользой. Напиши «Тренды».'));
+  return h;
+}
+
+/* ---------- Креаторы ---------- */
+function pCreators(){
+  const c = DATA.creators || {};
+  const mi = c.million || {};
+  let h = old(c.date) + `<div class="card hero"><span class="pill hot">Ролик-миллионник</span><h3 style="font:700 22px/1.25 var(--f-display);margin:4px 0 6px">Аналитика тем и конкурентов</h3><p style="margin:0">${esc(mi.intro || 'Каждое утро разбираю, что залетело у топовых англоязычных авторов твоей ниши, и ставлю 3 ставки — темы, на которых у тебя самый большой шанс на ролик-миллионник. У каждой ставки — кто уже снял, сколько набрал и что взять.')}</p></div>`;
+  if(has(mi.bets)) h += `<div class="grid k3 sec">${mi.bets.map(b => `<article class="card ${b.rank === 1 ? 'gap' : ''}"><span class="pill ${b.rank === 1 ? 'hot' : 'amb'}">${esc(b.label || 'Ставка №' + b.rank)}</span><h3 style="font:700 19px/1.3 var(--f-display)">«${esc(b.title)}»</h3>${list(b.why)}${b.codeword ? `<span class="code">Пиши «${esc(b.codeword)}»</span>` : ''}</article>`).join('')}</div>`;
+  h += sec('Конкуренты, которые снимали на эти темы', has(mi.rivals) ? `<div class="card tw"><table><thead><tr><th>Креатор</th><th class="n">Подписчики</th><th>Ролик на эту тему</th><th>Что взять</th></tr></thead><tbody>${mi.rivals.map(r => `<tr><td>${lnk(r.creator, r.url)}</td><td class="n">${fmt(r.followers)}</td><td>${lnk(r.reel, r.reel_url)}${r.stats ? `<div class="small">${esc(r.stats)}</div>` : ''}</td><td class="small">${esc(r.take)}</td></tr>`).join('')}</tbody></table><p class="small">Нажми на ролик — откроется в Instagram.</p></div>` : empty('Появится после утреннего сбора: кто из топовых авторов уже снял ролики на эти темы, с цифрами и ссылками.'));
+  h += sec('Залетевшие рилс и кейсы в нише', has(c.cases) ? `<div class="card tw"><table><thead><tr><th>Креатор</th><th>Хук и тема</th><th>Формат</th><th class="n">Просмотры</th></tr></thead><tbody>${c.cases.map(r => `<tr><td>${lnk(r.creator, r.url)}</td><td>${lnk(r.hook, r.reel_url)}</td><td class="small">${esc(r.format)}</td><td class="n">${fmt(r.views)}</td></tr>`).join('')}</tbody></table></div>` : empty('Появится после утреннего сбора.'));
+  if(has(c.analysis)) h += `<div class="card sec"><div class="lab">Выводы</div>${list(c.analysis)}</div>`;
+  h += sec('Что у них залетает', has(c.top_reels) ? `<div class="card tw"><table><thead><tr><th>Автор</th><th>Хук</th><th>Тема</th><th class="n">Лайки</th><th class="n">Комм.</th><th>Слово</th></tr></thead><tbody>${c.top_reels.map(r => `<tr><td>${esc(r.creator)} <span class="small">${esc(r.lang)}</span></td><td>${lnk(r.hook, r.url)}</td><td class="small">${esc(r.topic)}</td><td class="n">${fmt(r.likes)}</td><td class="n">${fmt(r.comments)}</td><td>${esc(r.codeword || '—')}</td></tr>`).join('')}</tbody></table><p class="small">По конкурентам Metricool отдаёт лайки и комментарии, а не просмотры.</p></div>` : empty('Пока нет данных по рилсам конкурентов — добавь их в Metricool.'));
+  const RU = {'нет': ['в РФ ещё нет — снять первой', 'hot'], 'первые': ['в РФ первые ролики', 'amb'], 'уже есть': ['в РФ уже снимают', '']};
+  h += sec('Новые креаторы недели', has(c.new) ? `<div class="grid k2">${c.new.map(n => `<article class="card">${n.country ? `<span class="pill">${esc(n.country)}</span>` : ''}<span class="pill">${esc(n.lang)}</span><span class="pill">${esc(n.followers)}</span>${n.ru && RU[n.ru] ? `<span class="pill ${RU[n.ru][1]}">${RU[n.ru][0]}</span>` : ''}<h3>${lnk(n.creator, n.url)}</h3><p style="margin:0">${esc(n.why)}</p>${row('Пример', lnk(n.example, n.example_url))}</article>`).join('')}</div>` : empty('Новых пока нет.'));
+  h += sec('Аккаунты', has(c.accounts) ? `<div class="card tw"><table><thead><tr><th>Аккаунт</th><th>Язык</th><th class="n">Подписчики</th><th class="n">Рилс за период</th><th class="n">Ср. лайки</th></tr></thead><tbody>${c.accounts.map(a => { const hd = String(a.handle).replace(/^@/, ''); return `<tr><td>${lnk('@' + hd, 'https://instagram.com/' + hd)}</td><td>${esc(a.lang)}</td><td class="n">${fmt(a.followers)}</td><td class="n">${fmt(a.reels)}</td><td class="n">${fmt(Math.round(a.avg_likes || 0))}</td></tr>`; }).join('')}</tbody></table></div>` : empty('Добавь 5–10 конкурентов в Metricool: Analytics → Instagram → Competitors. Обязательно несколько англоязычных.'));
+  return h;
+}
+
+/* ---------- Рилсы ---------- */
+function pReels(){
+  if(!has(DATA.reels)) return empty('Здесь будут 3 готовые темы и сценария: на охват, на доверие и на продажу. В каждом хук, полный текст озвучки, кадры по секундам, призыв и подпись. Напиши «Что снять?».');
+  const st = DATA.reels_start || [];
+  return (has(st) ? `<div class="card hero" style="margin-bottom:14px"><div class="lab">С чего начать</div>${list(st)}</div>` : '') + `<div class="grid">${DATA.reels.map((r, i) => `<article class="card">${tag(r.tag)}<span class="pill hot">${esc(r.goal)}</span><span class="pill">${esc(r.format)}</span><span class="pill">${esc(r.duration)}</span>
+    <h3 style="font:700 22px/1.25 var(--f-display)">${i+1}. ${esc(r.title)}</h3>
+    ${row('Боль', esc(r.pain))}${row('Почему эта тема', esc(r.why))}${row('Почему залетит', links(r.proof))}
+    ${has(r.steps) ? row('Как снять', `<ol style="margin:0;padding-left:18px">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`) : ''}
+    ${hookBox(r.hook_screen, 'На экране')}${hookBox(r.hook_voice, 'Голосом')}
+    ${r.voiceover ? `<details open><summary>Текст озвучки</summary><div class="hook" style="background:var(--soft)"><p>${esc(r.voiceover)}</p><button class="copy" type="button" data-copy="${esc(r.voiceover)}">Копировать</button></div></details>` : ''}
+    ${has(r.beats) ? `<details><summary>По секундам</summary><div class="tw"><table><thead><tr><th>Время</th><th>Говорим</th><th>В кадре</th><th>Текст на экране</th></tr></thead><tbody>${r.beats.map(b => `<tr><td class="small" style="white-space:nowrap">${esc(b.t)}</td><td>${esc(b.say)}</td><td>${esc(b.frame)}</td><td>${esc(b.text)}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
+    ${r.caption ? `<details><summary>Подпись к рилсу</summary>${hookBox(r.caption)}</details>` : ''}
+    ${r.edit ? `<details><summary>ТЗ на монтаж</summary><p style="margin:8px 0 0">${esc(r.edit)}</p></details>` : ''}
+    ${row('Призыв', esc(r.cta))}
+    ${r.codeword ? `<span class="code">Пиши «${esc(r.codeword)}»</span>` : ''}
+    ${r.prompt ? `<div class="sec" style="margin-top:14px"><div class="lab">Промт для сценария</div>${hookBox(r.prompt).replace('class="hook"', 'class="hook" style="margin-top:6px;background:var(--soft)"')}<p class="small" style="margin:6px 0 0">Отправь мне в чат — распишу по секундам.</p></div>` : ''}</article>`).join('')}</div>`;
+}
+
+/* ---------- Съёмка ---------- */
+function pShoot(){
+  const S = DATA.shoot || {}; const g = S.general || [];
+  let h = S.title ? `<div class="card hero"><div class="lab">Как снять твой сценарий</div><h3 style="font:700 22px/1.25 var(--f-display);margin:6px 0 4px">${esc(S.title)}</h3>${S.intro ? `<p style="margin:0">${esc(S.intro)}</p>` : ''}</div>` : (has(g) ? `<div class="card hero"><div class="lab">Перед съёмкой</div>${list(g)}</div>` : '');
+  if(has(S.prep) || has(S.before)) h += `<div class="grid k2 sec"><div class="card"><div class="lab">Подготовка</div>${list(S.prep) || '<p class="small">—</p>'}</div><div class="card"><div class="lab">Перед тем как нажать запись</div>${list(S.before) || '<p class="small">—</p>'}</div></div>`;
+  const sc = S.scheme || {};
+  const HOW = has(sc.how) ? sc.how : ['Встань боком к окну, под углом 45°, не спиной к нему', 'Камера на уровне глаз, в 1–1,5 м от тебя', 'Отойди от стены на 1–1,5 м — появится глубина', 'Для говорящей головы — основная камера ×1, кадр по пояс'];
+  const TECH = has(sc.tech) ? sc.tech : ['Штатив на уровне глаз', 'Петличка или телефон ближе 50 см ко рту', 'Отражатель или белый лист со стороны тени — по желанию'];
+  const TIPS = has(sc.tips) ? sc.tips : ['Снимай в 4K 30 к/с, HDR выключи: Instagram пережимает HDR, и кожа уходит в серость', 'Зафиксируй экспозицию и фокус: долгое нажатие на лицо на экране', 'Экспозицию чуть убавь (−0,3): светлый интерьер иначе пересвечивается', 'Вечером выключи верхний свет — только одна лампа сбоку'];
+  h += sec('Схема съёмки', `<div class="card scheme"><svg viewBox="0 0 640 230" role="img" aria-label="Схема: окно слева, свет под 45°, камера в 1–1,5 м, ты, стена сзади">
+    <rect x="20" y="30" width="10" height="170" rx="3" fill="#6B9BD1"/><text x="40" y="24">окно</text>
+    <path d="M34 60 L250 120 M34 110 L250 140 M34 160 L250 160" stroke="#E8C48A" stroke-width="3" stroke-dasharray="7 7" fill="none"/><text x="90" y="80">свет под 45°</text>
+    <rect x="300" y="112" width="44" height="30" rx="6" fill="var(--ink)"/><circle cx="344" cy="127" r="7" fill="#6B9BD1"/><text x="296" y="170">камера</text>
+    <path d="M356 127 L470 127" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 5"/><text x="380" y="117">1–1,5 м</text>
+    <circle cx="500" cy="127" r="24" fill="var(--wine)"/><text x="492" y="172">ты</text>
+    <path d="M530 127 L590 127" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 5"/><text x="535" y="117">1–1,5 м</text>
+    <rect x="600" y="30" width="10" height="170" rx="3" fill="var(--line)"/><text x="590" y="222">стена</text></svg></div>
+    <div class="grid k3" style="margin-top:14px"><div class="card"><div class="lab">Как встать</div>${list(HOW)}</div><div class="card"><div class="lab">Техника</div>${list(TECH)}</div><div class="card"><div class="lab">Настройки и лайфхаки</div>${list(TIPS)}</div></div>`);
+  const pl = S.place || {};
+  h += sec('Твоё место съёмки', obj(pl) ? `<div class="grid k3"><div class="card"><div class="lab">Оценка</div><div class="big">${esc(pl.score)}<span class="small"> из 10</span></div>${pl.tip ? `<p class="small" style="margin:6px 0 0">${esc(pl.tip)}</p>` : ''}</div><div class="card" style="grid-column:span 2">${checks(pl.checks)}</div></div>` : empty('Пришли мне 2–3 фото места, где снимаешь, — с точки, где стоит камера. Оценю свет, фон, порядок, цвет и звук и скажу, что поправить.'));
+  const withShots = (DATA.reels || []).filter(r => has(r.shots));
+  h += withShots.length ? withShots.map(r => sec('Кадры по порядку · ' + r.title, `<div class="card tw"><table><thead><tr><th>№</th><th>Секунды</th><th>Кадр</th><th>Как снять</th><th>Что говоришь</th></tr></thead><tbody>${r.shots.map(s => `<tr><td><b>${esc(s.n)}</b></td><td class="small" style="white-space:nowrap">${esc(s.t ?? (s.sec ? s.sec + ' с' : ''))}</td><td><b>${esc(s.name || s.frame || '')}</b></td><td>${esc(s.how || [s.what, s.camera, s.note].filter(Boolean).join(' · '))}</td><td>${esc(s.say || '')}</td></tr>`).join('')}</tbody></table></div>`)).join('')
+    : empty('Здесь будет план съёмки по кадрам для каждого рилса: подготовка, что проверить перед записью, кадры по порядку — секунды, как снять и что говорить. Напиши «Как снять» и тему.');
+  return h;
+}
+
+/* ---------- Монтаж ---------- */
+function pMontage(){
+  const m = DATA.montage || {};
+  let h = `<div class="card hero"><div class="lab">Смонтирую твой рилс сама</div><p style="margin:6px 0 0">${esc(m.note || 'Выбери шаблон и пришли видео — я вырежу паузы, поставлю хук, субтитры, вставки и музыку. Качество не теряется: снимешь в 4K — ролик будет в 4K.')}</p></div>`;
+  const T = has(m.templates) ? m.templates : [
+    {n: 1, name: 'Немой хук', what: '5–8 секунд без голоса: высокий капс, золотое слово от руки, «читай описание ↓», нашид.', need: 'любое видео 5–10 секунд'},
+    {n: 2, name: 'Мне теперь…', what: 'Говорящий кадр: паузы вырезаны, хук, субтитры со словом-акцентом, вставки на уровне груди, «ПИШИ „СЛОВО“».', need: 'видео, где ты говоришь; скрины или фото для вставок'},
+    {n: 5, name: 'Показываю в чате', what: 'Говорящий кадр + окно чата: команда печатается, экран делится пополам, готовый ролик проявляется, ты стоишь в углу. Капс за головой, картинки позади, обложка подарка, тонкие субтитры, «ПИШИ слово».', need: 'видео, где ты говоришь (лучше с местом над головой); готовый ролик или скрин для показа'},
+    {n: 3, name: 'Голос + кадры', what: 'Твой голос под кадры рук, процесса и предметов, крупные заголовки, смена кадра каждые 2–3 секунды.', need: 'голос и 5–10 коротких кадров', soon: true},
+    {n: 4, name: 'Экран', what: 'Запись экрана или телефон с наездами, шаги 1–2–3, в конце результат.', need: 'запись экрана и голос', soon: true}
+  ];
+  h += sec('Шаблоны', `<div class="grid k2">${T.map(t => {
+    const e = t.example || {};
+    const st = [['Просмотры', e.views], ['Сохранения', e.saves], ['Репосты', e.shares], ['Комментарии', e.comments]].filter(x => x[1] != null);
+    return `<article class="card">${t.badge ? `<span class="pill hot">${esc(t.badge)}</span>` : ''}${t.soon ? '<span class="pill">скоро</span>' : ''}<h3 style="font:700 20px/1.3 var(--f-display)">Шаблон ${esc(t.n)} · ${esc(t.name)}</h3><p style="margin:0">${esc(t.what)}</p>${row('Что прислать', esc(t.need))}
+      ${e.title ? row('Пример', lnk(e.title, e.url)) : ''}${st.length ? `<div class="grid k4" style="margin-top:10px">${st.map(([l, v]) => `<div style="background:var(--soft);border-radius:12px;padding:8px 10px"><div class="lab" style="font-size:10.5px">${l}</div><div style="font-weight:700;font-size:18px">${fmt(v)}</div></div>`).join('')}</div>` : ''}
+      ${t.soon ? '' : `<p class="small" style="margin:10px 0 0">Напиши «Шаблон ${esc(t.n)}» и пришли видео.</p>`}</article>`;
+  }).join('')}</div>`);
+  h += `<div class="card sec gap"><span class="pill hot">Монтаж по образцу</span><h3 style="font:700 20px/1.3 var(--f-display)">Понравился чужой монтаж? Сделаю так же</h3><p style="margin:0">Пришли ссылку на рилс-образец и своё видео и напиши «Смонтируй как в образце». Я разберу образец по кадрам — текст, переходы, вставки, ритм — и соберу твой ролик в этом стиле, но в твоих цветах и шрифтах.</p></div>`;
+  h += sec('Смонтировано', has(m.done) ? `<div class="card tw"><table><thead><tr><th>Дата</th><th>Ролик</th><th>Формат</th><th>Файл</th></tr></thead><tbody>${m.done.map(d => `<tr><td class="small">${esc(d.date)}</td><td>${esc(d.title)}</td><td class="small">${esc(d.format)}</td><td class="small">${esc(d.file)}</td></tr>`).join('')}</tbody></table></div>` : empty('Готовых роликов пока нет.'));
+  return h;
+}
+
+/* ---------- Обложки ---------- */
+function pCovers(){
+  const cv = DATA.covers || [];
+  let h = `<div class="card hero"><div class="lab">Обложки к темам недели</div><p style="margin:6px 0 0">В едином стиле: бордо, высокий капс и слово от руки. Готовые картинки 1080×1350 соберу в монтаже из кадра твоего видео — напиши «Обложки». Лента профиля выглядит как журнал, и новый зритель сразу видит, о чём ты.</p></div>`;
+  h += sec('Обложки', has(cv) ? `<div class="covers">${cv.map(c => `<div><div class="cov"><b>${esc(c.title)}</b>${c.script ? `<i>${esc(c.script)}</i>` : ''}</div><div style="margin-top:6px">${tag(c.tag)}</div>${c.theme ? `<div class="small">${esc(c.theme)}</div>` : ''}${c.file ? `<div class="small">файл: ${esc(c.file)}</div>` : ''}</div>`).join('')}</div>` : empty('Обложки появятся вместе с темами недели.'));
+  return h;
+}
+
+/* ---------- Контент-план ---------- */
+function pPlan(){
+  const p = DATA.plan || {}; const d = p.days || [];
+  if(!has(d)) return empty('Здесь будет контент-план до цели по дням: тема, формат, хук, кодовое слово и ролик из США, на котором тема уже залетела.');
+  const done = d.filter(x => x.done).length;
+  return `${p.intro ? `<p style="margin:0 0 10px">${esc(p.intro)}</p>` : ''}<div class="small" style="margin-bottom:8px">Снято ${done} из ${d.length}</div><div class="card tw"><table><thead><tr><th>День</th><th>Цель</th><th>Тема и хук</th><th>Формат</th><th>Слово</th><th>Где залетело</th></tr></thead><tbody>${d.map(x => `<tr style="${x.done ? 'opacity:.55' : ''}"><td class="small" style="white-space:nowrap">${x.done ? '✓ ' : ''}${esc(x.date)}</td><td>${tag(x.tag)}</td><td><b>${esc(x.title)}</b>${x.hook ? `<div class="small">«${esc(x.hook)}»</div>` : ''}</td><td class="small">${esc(x.format)}</td><td>${x.codeword ? `<b>${esc(x.codeword)}</b>` : '—'}</td><td class="small">${lnk(x.source || 'ролик', x.source_url)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ---------- Статистика ---------- */
+function pStats(){
+  const st = DATA.stats || {};
+  let h = has(st.kpis) ? `<div class="grid k3">${st.kpis.map(k => `<div class="card"><div class="lab">${esc(k.label)}</div><div class="num">${esc(k.value)}</div><div class="delta">${k.delta ? `<b class="${k.trend === 'down' ? 'down' : 'up'}">${esc(k.delta)}</b> ` : ''}${esc(k.note)}</div></div>`).join('')}</div>`
+    : empty('Статистики пока нет. Metricool загружает данные несколько часов после подключения — напиши «Обнови статистику» позже.');
+  const v = st.views_by_day || {};
+  h += sec('Просмотры рилс по дням', has(v.values) ? `<div class="card"><div class="legend"><span><i style="background:var(--bar-now)"></i>эта неделя</span><span><i style="background:var(--bar)"></i>раньше</span></div>${bars(v.labels, [v.values], [i => i >= (v.current_from || 0) ? 'var(--bar-now)' : 'var(--bar)'])}</div>` : empty('Появится после загрузки данных.'));
+  const f = st.followers_by_day || {};
+  h += sec('Подписчики: пришло и ушло', has(f.came) ? `<div class="card"><div class="legend"><span><i style="background:var(--good)"></i>пришло</span><span><i style="background:var(--bad)"></i>ушло</span></div>${bars(f.labels, [f.came, f.left || []], ['var(--good)', 'var(--bad)'])}</div>` : empty('Появится после загрузки данных.'));
+  h += sec('Рилсы недели', has(st.reels) ? `<div class="card tw"><table><thead><tr><th>Когда</th><th>Рилс</th><th class="n">Просмотры</th><th class="n">Репосты</th><th class="n">Сохранения</th></tr></thead><tbody>${st.reels.map(r => `<tr><td class="small">${esc(r.when)}</td><td>${lnk(r.title, r.url)}</td><td class="n">${fmt(r.views)}</td><td class="n">${fmt(r.shares)}</td><td class="n">${fmt(r.saves)}</td></tr>`).join('')}</tbody></table></div>` : empty('Рилсов за неделю пока нет в данных.'));
+  return h;
+}
+
+/* ---------- Монетизация ---------- */
+const K = {low: .5, mid: 1, high: 1.6};
+function calc(m){
+  const k = K[m.audience] || 1, F = +m.followers || 0, R = +m.reach30 || 0, P = +m.price || 0;
+  const base = R * .001 * k * P;
+  const fun = (R * .03 + F * .02) * .08 * k * P;
+  const ratio = F ? R / F : 0;
+  const at = f => { const r = f * ratio; return {base: r * .001 * k * P, fun: (r * .03 + f * .02) * .08 * k * P}; };
+  return {ok: F > 0 && R > 0 && P > 0, base, low: base * .5, high: base * 2, fun, at};
+}
+function pMoney(){
+  const saved = (() => { try{ return JSON.parse(localStorage.getItem('kl-money') || 'null'); }catch(e){ return null; } })();
+  const m = Object.assign({}, DATA.money || {}, saved || {});
+  const v = x => x == null ? '' : esc(x);
+  return `<div class="card hero"><div class="lab">Сколько ты можешь зарабатывать</div><p style="margin:6px 0 0">Цифры подставлены из твоей статистики. Можешь поменять любую — расчёт обновится сразу. Твои правки остаются только на этом устройстве.${DATA.money?.note ? ' ' + esc(DATA.money.note) : ''}</p></div>
+  <div class="grid k2 sec">
+    <div class="card"><h3 style="font:700 20px var(--f-display)">Твои данные</h3><form class="form" id="mform" onsubmit="return false">
+      <label>Подписчики<input inputmode="numeric" name="followers" value="${v(m.followers)}"><span class="small">сколько сейчас</span></label>
+      <label>Охват за 30 дней<input inputmode="numeric" name="reach30" value="${v(m.reach30)}"><span class="small">Профессиональная панель → Статистика → охваченные аккаунты</span></label>
+      <label>Средние просмотры одного рилса<input inputmode="numeric" name="views" value="${v(m.views)}"><span class="small">просмотры рилс за 30 дней / их количество</span></label>
+      <label>Чек продукта, ₽<input inputmode="numeric" name="price" value="${v(m.price)}"><span class="small">что продаёшь или планируешь</span></label>
+      <label>Аудитория<select name="audience"><option value="low">Школьники, студенты, мало денег</option><option value="mid">Обычные взрослые 25–45</option><option value="high">Предприниматели, эксперты, специалисты</option></select></label>
+      <button class="copy" type="button" id="mreset" style="justify-self:start;background:var(--soft)">Вернуть мои цифры из статистики</button>
+    </form></div>
+    <div class="card" id="mres"></div>
+  </div>`;
+}
+function renderMoney(){
+  const f = document.getElementById('mform'); if(!f) return;
+  const m = {}; new FormData(f).forEach((val, key) => m[key] = key === 'audience' ? val : String(val).replace(/\s/g, '').replace(',', '.'));
+  try{ localStorage.setItem('kl-money', JSON.stringify(m)); }catch(e){}
+  const c = calc(m), el = document.getElementById('mres');
+  if(!c.ok){ el.innerHTML = empty('Заполни подписчиков, охват за 30 дней и чек — и я посчитаю.'); return; }
+  const F = +m.followers;
+  const marks = [1000, 3000, 10000, 30000].filter(x => x > F).slice(0, 3);
+  el.innerHTML = `<h3 style="font:700 20px var(--f-display)">Твой результат</h3>
+    <div class="lab" style="margin-top:10px">Сейчас, без воронки</div><div class="big">${rub(c.base)}<span class="small"> в месяц</span></div>
+    <p class="small" style="margin:0">Слабый месяц ≈ ${rub(c.low)}, сильный — до ${rub(c.high)}.</p>
+    <div class="card hero" style="margin-top:14px"><div class="lab">С рабочей воронкой</div><div class="big" style="color:var(--amber-ink)">${rub(c.fun)}<span class="small"> в месяц</span></div>
+    <p class="small" style="margin:0">Примерно ×${c.base ? (c.fun / c.base).toLocaleString('ru-RU', {maximumFractionDigits: 1}) : '—'} к доходу без неё: воронка превращает охват в заявки. Как её собрать — вкладка «Воронки».</p></div>
+    ${marks.length ? `<div class="grid k3" style="margin-top:14px">${marks.map(x => { const a = c.at(x); return `<div style="background:var(--soft);border-radius:14px;padding:12px"><div class="lab">При ${fmt(x)} подп.</div><div style="font:700 20px var(--f-body);margin-top:4px">≈ ${rub(a.base)}</div><div class="small">с воронкой ≈ ${rub(a.fun)}</div></div>`; }).join('')}</div>` : ''}
+    <p class="small" style="margin-top:12px">Ориентир по формуле Лолы, а не обещание. Когда появятся твои настоящие цифры воронки, посчитаю по ним.</p>`;
+}
+
+/* ---------- Воронки ---------- */
+const NORM = [[.005, .02], [.6, .9], [.2, .4], [.03, .1]];
+function pFunnel(){
+  const fu = DATA.funnel || {}; const st = (fu.steps || []);
+  let h = '';
+  if(has(st)){
+    const vals = st.map(s => typeof s.value === 'number' ? s.value : null);
+    const max = Math.max(1, ...vals.filter(x => x != null));
+    let weak = -1, worst = Infinity;
+    vals.forEach((x, i) => { if(i && x != null && vals[i-1]){ const r = x / vals[i-1]; const n = NORM[i-1]; const score = n ? r / n[0] : r; if(score < worst){ worst = score; weak = i; } } });
+    h += `<div class="card"><div class="lab">Твоя воронка</div><div class="fun" style="margin-top:12px">${st.map((s, i) => {
+      const x = vals[i]; const w = x == null ? 0 : Math.max(2, Math.sqrt(x / max) * 100);
+      const conv = i && x != null && vals[i-1] ? `<div class="conv ${i === weak ? 'weak' : ''}">↓ ${(x / vals[i-1] * 100).toLocaleString('ru-RU', {maximumFractionDigits: 1})}%${NORM[i-1] ? ` · норма ${(NORM[i-1][0]*100).toLocaleString('ru-RU')}–${(NORM[i-1][1]*100).toLocaleString('ru-RU')}%` : ''}${i === weak ? ' · слабое звено' : ''}</div>` : '';
+      return `${conv}<div class="fs ${i === weak ? 'weak' : ''}"><b>${esc(s.name)}</b><span class="num" style="font-size:20px;margin:0">${x == null ? '—' : fmt(x)}</span><div class="barw"><i style="width:${w}%"></i></div></div>`;
+    }).join('')}</div></div>`;
+    if(has(fu.advice)) h += `<div class="card sec gap"><div class="lab">Что поправить</div>${list(fu.advice)}</div>`;
+  } else h += empty('Здесь будет твоя воронка по шагам с цифрами: охват → написали слово → пришли в бот → прогрелись → купили. Я подсвечу самое слабое звено и скажу, что поправить. Напиши «Воронки».');
+  h += sec('Схемы, которые подходят тебе', has(fu.schemes) ? `<div class="grid k2">${fu.schemes.map(s => `<article class="card"><h3 style="font:700 19px var(--f-display)">${esc(s.name)}</h3><p style="margin:0;font-weight:600">${esc(s.steps)}</p><p class="small" style="margin:8px 0 0">${esc(s.why)}</p></article>`).join('')}</div>` : empty('Схемы подберу под твой продукт и цену.'));
+  return h;
+}
+
+/* ---------- Визуал ---------- */
+function pVisual(){
+  const v = DATA.visual || {};
+  if(!obj(v)) return empty('Подберу визуальный стиль твоих роликов: цвета, шрифты, свет и правила кадра. Напиши «Визуал».');
+  return `<div class="card"><span class="pill hot">Твой стиль</span><h3 style="font:700 24px var(--f-display)">${esc(v.name)}</h3><p style="margin:0">${esc(v.mood)}</p>
+    ${has(v.palette) ? `<div class="sw">${v.palette.map(c => `<div><i style="background:${/^#[0-9a-f]{6}$/i.test(c.hex) ? c.hex : 'transparent'}"></i><span>${esc(c.name)}<br>${esc(c.hex)}</span></div>`).join('')}</div>` : ''}
+    ${row('Шрифты', esc((v.fonts || []).join(' · ')))}</div>
+    ${has(v.frame) ? `<div class="card sec"><div class="lab">Макет кадра</div>${list(v.frame)}</div>` : ''}
+    ${has(v.techniques) ? `<div class="card sec tw"><div class="lab">Монтажные приёмы для тебя</div><table style="margin-top:6px"><thead><tr><th>Приём</th><th>Зачем</th><th>Как сделать</th></tr></thead><tbody>${v.techniques.map(t => `<tr><td><b>${esc(t.name)}</b></td><td class="small">${esc(t.why)}</td><td class="small">${esc(t.how)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    <div class="grid k2 sec"><div class="card"><div class="lab ok">Правила кадра</div>${list(v.rules)}</div><div class="card"><div class="lab no">Избегать</div>${list(v.avoid)}</div></div>
+    ${has(v.refs) ? `<div class="card sec"><div class="lab">Референсы</div><p style="margin:6px 0 0">${links(v.refs)}</p></div>` : ''}`;
+}
+
+/* ---------- Аватарка ---------- */
+function pAvatar(){
+  const a = DATA.avatar || {};
+  if(!obj(a)) return empty('Разберу аватарку, имя и шапку профиля и предложу новые варианты. Напиши «Аватарка» и пришли скрин профиля.');
+  return `<div class="grid k3"><div class="card"><div class="lab">Оценка</div><div class="big">${esc(a.score)}<span class="small"> из 10</span></div><span class="pill ${a.verdict === 'change' ? 'hot' : 'amb'}">${a.verdict === 'change' ? 'Заменить' : 'Оставить'}</span></div>
+    <div class="card" style="grid-column:span 2">${row('Аватарка', esc(a.photo))}${row('Имя', esc(a.name))}${row('Шапка', esc(a.bio))}${checks(a.checks)}</div></div>
+    ${a.prompt ? `<div class="card sec"><div class="lab">Промт для теста новой аватарки</div>${hookBox(a.prompt)}<p class="small" style="margin:6px 0 0">Сгенерируй с твоим фото в любой нейросети для картинок и поставь на неделю — сравним переходы в профиль.</p></div>` : ''}
+    ${sec('Новая шапка — варианты', has(a.ideas) ? `<div class="grid k2">${a.ideas.map(x => `<div class="card">${hookBox(x).replace('class="hook"', 'class="hook" style="margin-top:0"')}</div>`).join('')}</div>` : '')}
+    ${has(a.highlights) ? sec('Актуальные', `<div class="card">${list(a.highlights)}</div>`) : ''}`;
+}
+
+/* ---------- Неделя ---------- */
+function pWeek(){
+  const w = DATA.week || {};
+  let h = '';
+  if(has(w.vision) || has(w.rules)) h += `<div class="card hero"><div class="lab">Разбор недели — главное</div>${list(w.vision)}${has(w.rules) ? `<div class="lab" style="margin-top:12px">Правила на эту неделю</div><ol>${w.rules.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${w.codeword ? `<span class="code">Слово месяца «${esc(w.codeword)}»</span>` : ''}</div>`;
+  h += `<div class="grid${h ? ' sec' : ''} k2"><div class="card"><div class="lab">Итоги</div>${has(w.summary) ? list(w.summary) : '<p class="small">Появятся после первого отчёта.</p>'}</div>
+  <div class="card"><div class="lab">3 действия</div>${has(w.actions) ? `<ol>${w.actions.map(a => `<li>${esc(a)}</li>`).join('')}</ol>` : '<p class="small">—</p>'}</div></div>`;
+  if(has(w.worked) || has(w.failed)) h += `<div class="grid k2 sec"><div class="card"><div class="lab ok">Сработало</div>${list(w.worked)}</div><div class="card"><div class="lab no">Не сработало</div>${list(w.failed)}</div></div>`;
+  h += sec('План по дням', has(w.plan) ? `<div class="plan">${w.plan.map(p => `<div><b>${esc(p.day)}</b>${esc(p.task)}</div>`).join('')}</div>` : empty('План появится в отчёте.'));
+  h += sec('Проверка прошлых советов', has(w.check) ? `<div class="card tw"><table><thead><tr><th>Совет</th><th>Статус</th><th>Результат</th></tr></thead><tbody>${w.check.map(c => `<tr><td>${esc(c.rec)}</td><td>${esc(c.status)}</td><td>${esc(c.result)}</td></tr>`).join('')}</tbody></table></div>` : empty('Появится со следующего отчёта.'));
+  return h;
+}
+
+/* ---------- Цель ---------- */
+const DAY = 864e5;
+function parseDate(s){ const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(s || '').trim()); return m ? new Date(+m[3], m[2] - 1, +m[1]) : null; }
+function pGoal(){
+  const g = DATA.goal || {}; const now = +g.now || 0, target = +g.target || 0;
+  if(!target) return empty('Назови цель: сколько подписчиков и к какой дате. Я буду каждый день показывать, где ты на пути и успеваем ли.');
+  const pct = Math.min(100, now / target * 100);
+  const dl = parseDate(g.deadline); const days = dl ? Math.max(1, Math.ceil((dl - new Date()) / DAY)) : null;
+  const need = days ? Math.ceil(Math.max(0, target - now) / days) : null;
+  const avg = typeof g.week === 'number' ? g.week / 7 : null;
+  const st = g.status || (need != null && avg != null ? (avg >= need * 1.2 ? 'fast' : avg >= need ? 'ok' : 'late') : '');
+  const ST = {ok: ['идём по плану', 'up'], fast: ['опережаем', 'up'], late: ['отстаём', 'down']};
+  let h = `<div class="card hero"><div class="lab">Путь к ${target.toLocaleString('ru-RU')}</div>
+    <div class="big">${now.toLocaleString('ru-RU')}<span class="small"> из ${target.toLocaleString('ru-RU')}</span></div>
+    <div class="prog" style="height:12px;background:var(--card)"><i style="width:${pct.toFixed(1)}%;background:var(--wine)"></i></div>
+    <div class="small">${pct.toLocaleString('ru-RU', {maximumFractionDigits: 1})}% пути${st && ST[st] ? ` · <b class="${ST[st][1]}">${ST[st][0]}</b>` : ''}</div></div>
+  <div class="grid k4 sec">
+    <div class="card"><div class="lab">За сутки</div><div class="num">${g.day == null ? '—' : (g.day > 0 ? '+' : '') + g.day}</div></div>
+    <div class="card"><div class="lab">За 7 дней</div><div class="num">${g.week == null ? '—' : (g.week > 0 ? '+' : '') + g.week}</div><div class="small">${avg != null ? '≈ ' + avg.toLocaleString('ru-RU', {maximumFractionDigits: 1}) + ' в день' : ''}</div></div>
+    <div class="card"><div class="lab">Нужно в день</div><div class="num">${need == null ? '—' : need.toLocaleString('ru-RU')}</div><div class="small">${days ? 'до ' + esc(g.deadline) + ', ' + days + ' дн.' : 'назови дату цели'}</div></div>
+    <div class="card"><div class="lab">Осталось</div><div class="num">${Math.max(0, target - now).toLocaleString('ru-RU')}</div><div class="small">подписчиков</div></div></div>`;
+  if(has(g.steps)){
+    const nx = g.steps.findIndex(s => !s.done);
+    h += sec('Ступеньки к цели', `<div class="grid k4">${g.steps.map((s, i) => { const left = Math.max(0, (+s.target || 0) - now); const d = parseDate(s.by); const dd = d ? Math.max(1, Math.ceil((d - new Date()) / DAY)) : null;
+      return `<div class="card"${i === nx ? ' style="border-color:var(--wine)"' : ''}><div class="lab">${s.done ? '<span class="ok">✓ взяли</span>' : i === nx ? 'ближняя' : 'дальше'}</div><div class="num">${(+s.target || 0).toLocaleString('ru-RU')}</div><div class="small">${s.by ? 'к ' + esc(s.by) : ''}${!s.done && dd ? ` · ≈${Math.ceil(left / dd).toLocaleString('ru-RU')} в день` : ''}</div></div>`; }).join('')}</div>`);
+  }
+  h += sec('Контент-план до ' + (g.deadline || 'цели'), pPlan());
+  const hi = g.history || {};
+  if(has(hi.values)) h += sec('Подписчики по дням', `<div class="card">${bars(hi.labels, [hi.values], ['var(--bar-now)'])}</div>`);
+  h += `<div class="grid k2 sec"><div class="card"><div class="lab ok">Что сработало</div>${list(g.wins) || '<p class="small">—</p>'}</div>
+    <div class="card"><div class="lab">Что сделать</div>${list(g.advice) || '<p class="small">—</p>'}</div></div>`;
+  if(g.story) h += `<div class="card sec gap"><div class="lab">Ролик про твой путь</div>${hookBox(g.story).replace('class="hook"', 'class="hook" style="margin-top:8px"')}</div>`;
+  const n = DATA.networks || {};
+  h += sec('Все соцсети', has(n.items) ? `<div class="card tw"><table><thead><tr><th>Площадка</th><th class="n">Подписчики</th><th class="n">За 7 дней</th><th class="n">Просмотры, 7 дн.</th><th>Лучшее</th><th>Вывод</th></tr></thead><tbody>${n.items.map(x => `<tr><td><b>${lnk(x.name, x.url)}</b></td><td class="n">${x.followers == null ? '—' : fmt(x.followers)}</td><td class="n">${x.week == null ? '—' : (x.week > 0 ? '+' : '') + fmt(x.week)}</td><td class="n">${x.views == null ? '—' : fmt(x.views)}</td><td class="small">${esc(x.best)}</td><td class="small">${esc(x.note)}</td></tr>`).join('')}</tbody></table>${list(n.summary)}</div>` : empty('Подключи TikTok и YouTube в Metricool и пришли скрин статистики Telegram-канала.'));
+  return h;
+}
+
+/* ---------- Хуки ---------- */
+function pHooks(){
+  const k = DATA.hooks || {};
+  let h = `<div class="card"><div class="lab">Как пробуем</div><p style="margin:6px 0 0">Ролик 5–8 секунд без голоса, хук на экране и «читай описание 👇». Вся польза в описании, в конце кодовое слово. Выкладываем пробными роликами, побеждает хук с лучшими просмотрами и сохранениями. По победителю делаем карусель и разговорный рилс.</p></div>`;
+  h += sec('Хуки на сегодня', has(k.today) ? `<div class="grid k2">${k.today.map((x, i) => `<article class="card"><span class="pill">${esc(x.pain)}</span>${hookBox(x.hook, String(i + 1))}${x.caption ? `<details><summary>Описание</summary>${hookBox(x.caption)}</details>` : ''}${x.codeword ? `<span class="code">Пиши «${esc(x.codeword)}»</span>` : ''}</article>`).join('')}</div>` : empty('Здесь каждое утро будут 3–5 новых хуков с готовыми описаниями. Напиши «Хуки».'));
+  const V = {win: ['победил', 'ok'], lose: ['не зашёл', 'no'], wait: ['ждём', 'small']};
+  h += sec('Итоги проб', has(k.tests) ? `<div class="card tw"><table><thead><tr><th>Хук</th><th>Дата</th><th class="n">Просмотры</th><th class="n">Сохр.</th><th class="n">Репосты</th><th>Итог</th></tr></thead><tbody>${k.tests.map(t => `<tr><td>${esc(t.hook)}</td><td class="small">${esc(t.date)}</td><td class="n">${fmt(t.views)}</td><td class="n">${fmt(t.saves)}</td><td class="n">${fmt(t.shares)}</td><td class="${(V[t.verdict] || [])[1] || ''}">${esc((V[t.verdict] || [t.verdict])[0])}</td></tr>`).join('')}</tbody></table></div>` : empty('Появятся, когда выйдут первые пробные ролики.'));
+  return h;
+}
+
+/* ---------- Карусели и канал ---------- */
+function pPosts(){
+  let h = sec('Карусели', has(DATA.carousels) ? `<div class="grid k2">${DATA.carousels.map(c => `<article class="card"><h3 style="font:700 21px/1.25 var(--f-display)">${esc(c.title)}</h3><ol>${(c.slides || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol>${c.caption ? `<details><summary>Подпись</summary>${hookBox(c.caption)}</details>` : ''}</article>`).join('')}</div>` : empty('Здесь будет карусель в боль — лучше всего по хуку-победителю. Напиши «Карусель» и тему.'));
+  const ch = DATA.channel || {};
+  h += sec('Посты в Telegram-канал', has(ch.posts) ? `<div class="grid">${ch.posts.map(p => `<article class="card"><span class="pill hot">${esc(p.day)}</span><span class="pill">${esc(p.type)}</span>${hookBox(p.text)}</article>`).join('')}${ch.url ? `<p class="small">Канал: ${lnk(ch.name || ch.url, ch.url)}</p>` : ''}</div>` : empty('Здесь будут посты в канал на ближайшие дни: польза, история, путь к цели. Напиши «Канал».'));
+  return h.replace('<section class="sec">', '<section>');
+}
+
+/* ---------- Лид-магниты и воронки ---------- */
+function pMagnets(){
+  const m = DATA.magnets || {};
+  let h = sec('Лид-магниты', has(m.items) ? `<div class="grid k2">${m.items.map(x => `<article class="card"><h3>${esc(x.name)}</h3>${x.codeword ? `<span class="code" style="margin-top:0">Слово «${esc(x.codeword)}»</span>` : ''}${row('Взяли', x.taken == null ? '<span class="small">пришли цифру</span>' : fmt(x.taken))}${row('Как выдаём', esc(x.note))}</article>`).join('')}</div>` : empty('Добавь свой первый лид-магнит.'));
+  const cp = DATA.chatplace || {};
+  h += sec('ChatPlace: кодовые слова', has(cp.words) ? `<div class="card tw"><table><thead><tr><th>Слово</th><th class="n">Написали</th><th class="n">Получили</th><th class="n">Подписались</th><th class="n">Конверсия</th></tr></thead><tbody>${cp.words.map(w => `<tr><td><b>${esc(w.word)}</b></td><td class="n">${fmt(w.wrote)}</td><td class="n">${fmt(w.got)}</td><td class="n">${fmt(w.subscribed)}</td><td class="n">${w.wrote && w.subscribed != null ? Math.round(w.subscribed / w.wrote * 100) + '%' : '—'}</td></tr>`).join('')}</tbody></table>${cp.updated ? `<p class="small">Данные ChatPlace на ${esc(cp.updated)}</p>` : ''}</div>` : empty('Когда ChatPlace подключён, здесь будут цифры по каждому кодовому слову: сколько написали, сколько получили подарок и сколько подписались.'));
+  if(obj(m.idea)) h += `<div class="card sec gap"><div class="lab">Новый магнит под горячую боль</div><h3 style="margin-top:6px">${esc(m.idea.name)}</h3><p style="margin:0">${esc(m.idea.inside)}</p>${m.idea.codeword ? `<span class="code">Слово «${esc(m.idea.codeword)}»</span>` : ''}</div>`;
+  return h.replace('<section class="sec">', '<section>') + sec('Воронка', pFunnel());
+}
+
+/* ---------- Монетизация и продажи ---------- */
+function pMoneyTab(){
+  const s = DATA.sales || {};
+  let h = pMoney();
+  if(has(s.items)){
+    const total = s.items.reduce((a, x) => a + (+x.sum || 0), 0);
+    const by = {}; s.items.forEach(x => { const k = x.source || '—'; by[k] = (by[k] || 0) + (+x.sum || 0); });
+    h += sec('Продажи', `<div class="grid k2"><div class="card"><div class="lab">Всего</div><div class="big">${rub(total)}</div><div class="small">${s.items.length} продаж</div></div>
+      <div class="card"><div class="lab">Откуда пришли деньги</div><ul>${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li>${esc(k)} — <b>${rub(v)}</b></li>`).join('')}</ul></div></div>
+      <div class="card tw" style="margin-top:14px"><table><thead><tr><th>Дата</th><th>Продукт</th><th class="n">Сумма</th><th>Откуда</th></tr></thead><tbody>${s.items.map(x => `<tr><td class="small">${esc(x.date)}</td><td>${esc(x.product)}</td><td class="n">${rub(+x.sum || 0)}</td><td class="small">${esc(x.source)}</td></tr>`).join('')}</tbody></table></div>`);
+  } else h += sec('Продажи', empty('Появится, когда запустишь продукт. Сейчас главное — рост к цели.'));
+  return h;
+}
+
+
+/* ---------- Менторство и эфиры Лолы (ссылки подставляет сервер) ---------- */
+function pMentor(){
+  const m = LINKS.mentor || {}, ev = LINKS.events || {};
+  const items = ev.items || [];
+  const mentor = (m.url || m.pitch) ? `<div class="card mentor"><div class="lab">${esc(m.label || 'Менторство Лолы')}</div><h3>${esc(m.title || 'Менторство Лолы')}</h3><div>${esc(m.pitch || '')}</div>${m.details ? `<div class="small" style="margin-top:10px">${esc(m.details)}</div>` : ''}
+    ${m.url ? `<a class="mbtn" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.button || 'Узнать про менторство')} →</a>` : `<div class="small" style="margin-top:12px"><b>Бронь откроется на эфире Лолы — кнопка появится здесь.</b></div>`}</div>` : '';
+  const evts = items.length ? `<div class="card"><div class="lab">${esc(ev.title || 'Эфиры Лолы')}</div>${ev.where ? `<div class="small" style="margin:6px 0 4px">${esc(ev.where)}</div>` : ''}
+    ${items.map(e => `<div class="evt"><b>${esc(e.title)}</b><div class="small">${esc(e.when || '')}</div>
+      ${e.gcal ? `<a class="mbtn ghost" href="${esc(e.gcal)}" target="_blank" rel="noopener">Google Календарь</a>` : ''}${e.ics ? `<a class="mbtn ghost" href="${esc(e.ics)}" target="_blank" rel="noopener">iPhone / Mac / Outlook</a>` : ''}</div>`).join('')}
+    <div class="small" style="margin-top:10px">Кнопка не сработала? Напиши Лоле «Пришли эфиры в календарь» — пришлёт файл в чат.</div></div>` : '';
+  return (mentor || evts) ? `<section class="sec"><h2>Менторство и эфиры</h2><div class="grid k2">${mentor}${evts}</div></section>` : '';
+}
+
+/* ---------- Визуал и профиль ---------- */
+function pProfile(){ return sec('Визуальный стиль', pVisual()).replace('<section class="sec">', '<section>') + sec('Аватарка и шапка', pAvatar()); }
+
+/* ---------- Моя методика ---------- */
+function pPlaybook(){
+  const p = DATA.playbook || [];
+  return `<div class="card hero"><div class="lab">Что работает у тебя</div><p style="margin:6px 0 0">Только то, что сработало у тебя самой, по твоим цифрам. Из этого со временем соберётся твоя методика и будущий продукт.</p></div>` +
+    sec('Правила', has(p) ? `<div class="grid">${p.map((x, i) => `<article class="card"><h3 style="font:700 19px/1.3 var(--f-display)">${i + 1}. ${esc(x.rule)}</h3><p class="small" style="margin:0">${esc(x.proof)}${x.date ? ' · ' + esc(x.date) : ''}</p></article>`).join('')}</div>` : empty('Первое правило появится, когда у тебя что-то залетит.'));
+}
+
+/* ---------- Сегодня: одна главная задача дня ---------- */
+function pToday(){
+  const td = DATA.today || {}; const n = DATA.night || {}; const a = n.analyzed || {};
+  const r = (DATA.reels || [])[td.main || 0];
+  let h = `<div class="card hero"><div class="lab">${esc(td.date || DATA.date || '')} · сегодня</div>
+    <h2 style="font:700 26px/1.2 var(--f-display);margin-top:6px">${esc(n.headline || (r ? 'Снимаешь сегодня: ' + r.title : 'План на сегодня'))}</h2>
+    ${a.us || a.ru ? `<p class="small" style="margin:8px 0 0">Ночью разобрала: США — ${fmt(a.us || 0)} роликов${a.ru ? ', Россия — ' + fmt(a.ru) : ''}${a.cis ? ', СНГ — ' + fmt(a.cis) : ''}.</p>` : ''}</div>`;
+  if(n.us_mode === 'metricool') h += `<div class="card sec" style="border-color:var(--wine)"><b>Разбор США ещё не полный.</b> <span class="small">Ночью я смотрела только Metricool. Открой Claude на компьютере и напиши «Утро» — за 10–15 минут пройду 20 блогеров США через Chrome и проверю рилс дня.</span></div>`;
+  if(!r) return h + `<div class="sec">${empty('Напиши «Обнови» — я разберу свежие ролики США и дам один готовый рилс на сегодня: хук, текст, кадры, шаблон монтажа и время публикации.')}</div>`;
+  const cr = td.carried;
+  h += `<article class="card sec gap">${tag(r.tag)}<span class="pill hot">Главный рилс дня</span>${cr && cr.from ? `<span class="pill">перенесён с ${esc(cr.from)}${cr.times > 1 ? ' · ' + esc(cr.times) + '-й раз' : ''}</span>` : ''}${td.time ? `<span class="pill amb">выложить в ${esc(td.time)}</span>` : ''}${r.duration ? `<span class="pill">${esc(r.duration)}</span>` : ''}
+    <h3 style="font:700 24px/1.25 var(--f-display);margin-top:4px">${esc(r.title)}</h3>
+    ${row('Почему залетит', [esc(r.why || ''), links(r.proof)].filter(Boolean).join('<br>'))}
+    ${hookBox(r.hook_screen, 'На экране')}${hookBox(r.hook_voice, 'Голосом')}
+    ${r.voiceover ? `<div class="lab" style="margin-top:14px">Текст озвучки — читай слово в слово</div><div class="hook" style="background:var(--soft);margin-top:6px"><p>${esc(r.voiceover)}</p><button class="copy" type="button" data-copy="${esc(r.voiceover)}">Копировать</button></div>` : ''}
+    ${has(r.shots) ? `<div class="lab" style="margin-top:14px">Кадры по порядку</div><div class="tw"><table><thead><tr><th>№</th><th>Секунды</th><th>Кадр и как снять</th><th>Говоришь</th></tr></thead><tbody>${r.shots.map(s => `<tr><td><b>${esc(s.n)}</b></td><td class="small" style="white-space:nowrap">${esc(s.t ?? (s.sec ? s.sec + ' с' : ''))}</td><td><b>${esc(s.name || s.frame || '')}</b><div class="small">${esc(s.how || [s.what, s.camera, s.note].filter(Boolean).join(' · '))}</div></td><td>${esc(s.say || '')}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    ${row('Монтаж', esc(td.template || r.edit || ''))}
+    ${r.caption ? `<details><summary>Подпись к рилсу</summary>${hookBox(r.caption)}</details>` : ''}
+    ${r.codeword ? `<span class="code">Пиши «${esc(r.codeword)}»</span>` : ''}</article>`;
+  const hk = (DATA.hooks?.today || [])[0], post = (DATA.channel?.posts || [])[0];
+  if(hk || post) h += `<div class="grid k2 sec">${hk ? `<div class="card"><div class="lab">Пробный хук дня</div>${hookBox(hk.hook)}${hk.codeword ? `<span class="code">Пиши «${esc(hk.codeword)}»</span>` : ''}</div>` : ''}${post ? `<div class="card"><div class="lab">Пост в канал</div>${hookBox(post.text)}</div>` : ''}</div>`;
+  if(has(td.steps)) h += `<div class="card sec"><div class="lab">Что сделать сегодня</div><ol>${td.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>`;
+  return h;
+}
+const join = (...p) => p.filter(Boolean).join('');
+const TABS = [
+  ...(DATA.setup && !DATA.setup.done ? [["setup", "Настройка", pSetup]] : []),
+  ["today", "Сегодня", pToday],
+  ["goal", DATA.goal?.target ? "Путь к " + (+DATA.goal.target).toLocaleString('ru-RU') : "Цель", pGoal],
+  ["pains", "Боли и спрос", pPains],
+  ["usa", "США: креаторы и тренды", () => join(pCreators(), sec('Волна трендов: США → Россия → СНГ', pWave()))],
+  ["topics", "Темы и хуки", () => join(pReels(), sec('Пробные хуки', pHooks()), pPosts().replace('<section>', '<section class="sec">'))],
+  ["shoot", "Съёмка", pShoot],
+  ["montage", "Монтаж и обложки", () => join(pMontage(), sec('Обложки', pCovers()))],
+  ["stats", "Статистика", pStats],
+  ["money", "Деньги и воронки", () => join(sec('Монетизация', pMoneyTab()), pMentor(), pMagnets())],
+  ["profile", "Профиль и методика", () => join(pProfile(), sec('Моя методика', pPlaybook()))],
+  ["week", "Неделя", pWeek]
+];
+
+const hd = document.getElementById('handle'); hd.textContent = DATA.author?.handle || ''; if(DATA.author?.link) hd.href = DATA.author.link;
+document.getElementById('upd').innerHTML = `${DATA.badge ? `<span class="pill" style="background:var(--good-soft);color:var(--good);margin:0 0 6px">● ${esc(DATA.badge)}</span><br>` : ''}${esc(DATA.updated)}<br>${esc(DATA.source)}`;
+document.getElementById('summary').textContent = DATA.summary || '';
+const tabsEl = document.getElementById('tabs'), pagesEl = document.getElementById('pages');
+tabsEl.innerHTML = TABS.map(([id, t], i) => `<button class="tab" role="tab" type="button" id="t-${id}" aria-selected="${i === 0}" data-id="${id}">${esc(t)}</button>`).join('');
+pagesEl.innerHTML = TABS.map(([id, , fn], i) => `<div class="page" id="p-${id}" role="tabpanel" ${i ? 'hidden' : ''}>${fn()}</div>`).join('');
+function show(id){ TABS.forEach(([t]) => { document.getElementById('p-' + t).hidden = t !== id; document.getElementById('t-' + t).setAttribute('aria-selected', t === id); }); const tb = document.getElementById('t-' + id); if(tb && tb.scrollIntoView) tb.scrollIntoView({block: 'nearest', inline: 'nearest'}); try{ localStorage.setItem('kl-tab', id); }catch(e){} }
+tabsEl.addEventListener('click', e => { const b = e.target.closest('.tab'); if(b) show(b.dataset.id); });
+try{ const s = localStorage.getItem('kl-tab'); if(s && TABS.some(t => t[0] === s)) show(s); }catch(e){}
+
+const mf = document.getElementById('mform');
+if(mf){
+  const aud = (() => { try{ return (JSON.parse(localStorage.getItem('kl-money') || 'null') || {}).audience; }catch(e){ return null; } })() || DATA.money?.audience || 'mid';
+  mf.audience.value = aud;
+  mf.addEventListener('input', renderMoney);
+  document.getElementById('mreset').addEventListener('click', () => { try{ localStorage.removeItem('kl-money'); }catch(e){} const m = DATA.money || {}; ['followers','reach30','views','price'].forEach(k => mf[k].value = m[k] ?? ''); mf.audience.value = m.audience || 'mid'; renderMoney(); });
+  renderMoney();
+}
+pagesEl.addEventListener('click', e => {
+  const b = e.target.closest('.copy[data-copy]'); if(!b) return;
+  const done = () => { b.textContent = 'Скопировано'; setTimeout(() => b.textContent = 'Копировать', 1500); };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Выделено — нажми ⌘+C'; };
+  try{ navigator.clipboard.writeText(b.dataset.copy).then(done, fallback); }catch(err){ fallback(); }
+});
+</script>
+</body>
+</html>
